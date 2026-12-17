@@ -31,6 +31,11 @@ h1{font-size:clamp(38px,7vw,64px);letter-spacing:-.06em;line-height:.98;margin:0
 .donate{border-top:1px solid var(--line);padding:25px 0 38px;max-width:790px;margin:auto}
 .donate p{font-size:13px;color:#b3b3bd;line-height:1.6;margin:0 0 18px}
 .demo{border:1px solid #57303a;background:#160d11;border-radius:10px;padding:15px;color:#e5b6bd;font-size:12px;line-height:1.6}
+ .tracker-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.tracker-list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
+.tracker-list .donor{color:#f1f1f3;overflow-wrap:anywhere}
+.tracker-list .amount{color:#ff7a89;font-weight:800;white-space:nowrap}
+.tracker-note{font-size:10px;color:var(--muted);margin-top:9px}
 .wallet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .wallet{background:#111115;border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
 .wallet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -71,7 +76,8 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:#777780;font-s
  <div><h2><span>◷</span> Recent donations</h2><div class="empty">No confirmed donations yet.</div></div>
  <div><h2><span>♕</span> Top donations</h2><div class="empty">No confirmed donations yet.</div></div>
 </section>
-<p class="disclosure">The fundraising target is $15,000 USD, as set by the organizer. The progress and activity areas are placeholders and will only change when contributions are independently confirmed. Fan project · Independent of Roblox.</p>
+<p class="tracker-note">Only contributions entered as confirmed by the organizer appear here. Pending or unverified contributions are excluded.</p>
+<p class="disclosure">The fundraising target is shown as set by the organizer. Totals and activity are calculated from the manually maintained donations.json file and include only entries marked confirmed. This page does not independently verify payments. Fan project · Independent of Roblox.</p>
 <section class="donate" id="donate">
  <h2>Donate with crypto</h2>
  <p>Select a currency and scan its QR code or copy the public receiving address. Transfers go directly from your wallet to the address shown below.</p>
@@ -109,6 +115,47 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:#777780;font-s
 <footer><span>✦ RED VOID STAR FUND</span><span>Fan project · Not affiliated with Roblox</span></footer>
 </div>
 <script>
+async function loadDonationData(){
+ const raisedEl=document.getElementById('raised-total');
+ const goalEl=document.getElementById('goal-total');
+ const fill=document.getElementById('progress-fill');
+ const bar=document.querySelector('.bar');
+ const status=document.getElementById('progress-status');
+ const recent=document.getElementById('recent-donations');
+ const top=document.getElementById('top-donations');
+ const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
+ const safeText=s=>String(s??'Anonymous').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  const response=await fetch('./donations.json',{cache:'no-store'});
+  if(!response.ok) throw new Error('Donation data unavailable');
+  const data=await response.json();
+  const goal=Number(data.goal);
+  const donations=Array.isArray(data.donations)?data.donations:[];
+  if(!Number.isFinite(goal)||goal<=0) throw new Error('Invalid fundraising goal');
+  const confirmed=donations.filter(d=>d.status==='confirmed'&&Number.isFinite(Number(d.amount))&&Number(d.amount)>0);
+  const total=confirmed.reduce((sum,d)=>sum+Number(d.amount),0);
+  const percent=Math.min(100,(total/goal)*100);
+  raisedEl.innerHTML=money(total)+' <span style="font-size:12px;color:#999;font-weight:500">raised</span>';
+  goalEl.textContent=money(goal);
+  fill.style.width=percent+'%';
+  bar.setAttribute('aria-valuemax',String(goal));
+  bar.setAttribute('aria-valuenow',String(total));
+  status.textContent=percent.toFixed(1)+'% of the goal · '+confirmed.length+' confirmed contribution'+(confirmed.length===1?'':'s');
+  const newest=[...confirmed].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,8);
+  recent.className='';
+  recent.innerHTML=newest.length?'<ul class="tracker-list">'+newest.map(d=>'<li><span class="donor">'+safeText(d.name||'Anonymous')+'</span><span class="amount">'+money(Number(d.amount))+'</span></li>').join('')+'</ul>':'<div class="empty">No confirmed donations yet.</div>';
+  const totals={};
+  confirmed.forEach(d=>{const name=String(d.name||'Anonymous');totals[name]=(totals[name]||0)+Number(d.amount)});
+  const leaders=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  top.className='';
+  top.innerHTML=leaders.length?'<ul class="tracker-list">'+leaders.map(([name,amount])=>'<li><span class="donor">'+safeText(name)+'</span><span class="amount">'+money(amount)+'</span></li>').join('')+'</ul>':'<div class="empty">No confirmed donations yet.</div>';
+ }catch(error){
+  status.textContent='Donation totals are temporarily unavailable. Please check back later.';
+  recent.textContent='Donation activity is temporarily unavailable.';
+  top.textContent='Contributor totals are temporarily unavailable.';
+ }
+}
+loadDonationData();
 async function copyAddress(address){
  const status=document.getElementById('copy-status');
  try{
