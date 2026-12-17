@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Red Void Star Fund</title>
+<style>
+:root{--bg:#09090b;--panel:#111115;--line:#28282e;--muted:#a5a5ad;--red:#ed263e;--soft:#1a1013}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:#f6f6f7;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.shell{width:min(1040px,calc(100% - 40px));margin:auto}
+header{height:68px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
+.logo{font-weight:850;letter-spacing:.11em;font-size:13px}.logo b{color:var(--red)}nav{display:flex;gap:26px;color:#c7c7cc;font-size:12px}nav a:hover{color:#fff}
+.hero{padding:46px 0 30px;max-width:790px;margin:auto}
+.kicker{font-size:10px;letter-spacing:.23em;color:#ff6a7b;font-weight:800;text-transform:uppercase;margin-bottom:14px}
+h1{font-size:clamp(38px,7vw,64px);letter-spacing:-.06em;line-height:.98;margin:0 0 10px;font-weight:900}h1 span{color:var(--red)}
+.lead{color:#b9b9c1;font-size:15px;margin:0 0 20px}
+.item-link{display:inline-block;color:#ff6b7b;font-size:12px;border-bottom:1px solid #6e202b;padding-bottom:3px}
+.item-stage{height:205px;margin:22px 0 18px;border:1px solid #28282e;border-radius:15px;background:radial-gradient(ellipse at center,#201015 0,#0d0d11 62%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.item-stage img{width:min(430px,90%);height:185px;object-fit:contain;image-rendering:auto;filter:drop-shadow(0 8px 22px #e9233b25)}
+.rating{font-size:12px;letter-spacing:.22em;color:#ff596e;margin-bottom:12px}
+.progress-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin:12px 0 9px}.raised{font-size:27px;font-weight:850;letter-spacing:-.04em}.goal{font-size:13px;color:#c5c5cc}
+.bar{height:7px;background:#29292f;border-radius:9px;overflow:hidden}.bar i{display:block;width:0;height:100%;background:var(--red)}
+.status{font-size:11px;color:var(--muted);margin-top:9px}
+.primary{display:inline-flex;align-items:center;gap:9px;margin-top:20px;padding:11px 17px;border:1px solid var(--red);border-radius:8px;color:#fff;font-size:12px;font-weight:750;background:#1b0d11;box-shadow:0 0 18px #ed263e18}
+.primary:hover{background:#2a1016}
+.activity{border-top:1px solid var(--line);padding:24px 0 22px;display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.activity h2,.donate h2{font-size:17px;margin:0 0 14px;letter-spacing:-.02em}
+.activity h2 span{color:var(--red);margin-right:7px}
+.empty{color:var(--muted);font-size:13px;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.disclosure{font-size:11px;color:#8e8e98;line-height:1.65;margin:6px 0 25px}
+.donate{border-top:1px solid var(--line);padding:25px 0 38px;max-width:790px;margin:auto}
+.donate p{font-size:13px;color:#b3b3bd;line-height:1.6;margin:0 0 18px}
+.demo{border:1px solid #57303a;background:#160d11;border-radius:10px;padding:15px;color:#e5b6bd;font-size:12px;line-height:1.6}
+.wallet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.wallet{background:#111115;border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
+.wallet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.coin{font-weight:800;font-size:13px}.network{font-size:10px;color:#ff7a89;border:1px solid #64212d;border-radius:99px;padding:4px 7px}
+.qr{display:block;width:116px;height:116px;background:#fff;padding:6px;border-radius:8px;margin:0 auto 12px}
+.address{font-size:10px;line-height:1.55;color:#c4c4cc;overflow-wrap:anywhere;background:#09090c;padding:9px;border-radius:7px;min-height:48px}
+.actions{display:flex;gap:8px;margin-top:10px}.wallet-btn{flex:1;border:1px solid #5b2630;border-radius:7px;background:#1b0d11;color:#fff;padding:9px 6px;font-size:11px;font-weight:750;cursor:pointer;text-align:center}
+.wallet-btn:hover{background:#321019}.wallet-btn[disabled]{opacity:.45;cursor:not-allowed}
+#copy-status{min-height:18px;color:#ff8795;font-size:11px;margin-top:9px}
+@media(max-width:560px){.wallet-grid{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:18px 0 28px;color:#777780;font-size:11px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+@media(max-width:650px){nav{gap:13px;font-size:11px}.hero{padding-top:34px}.activity{grid-template-columns:1fr;gap:18px}.item-stage{height:175px}.item-stage img{height:160px}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header>
+ <a class="logo" href="#top">✦ <b>RED VOID</b> STAR FUND</a>
+ <nav><a href="#top">Fund</a><a href="#activity">Donation activity</a></nav>
+</header>
+<main id="top">
+<section class="hero">
+ <div class="kicker">✦ Roblox limited item fundraiser</div>
+ <h1>Red Void <span>Star Fund</span></h1>
+ <p class="lead">Help fund the Red Void Roblox item.</p>
+ <a class="item-link" href="#item">✦ View the featured item</a>
+ <div class="item-stage" id="item"><img
+  alt="Red Void Roblox item"
+  src="red-void.png.webp"
+></div>
+ <div class="rating">✦ ✦ ✦</div>
+ <div class="progress-head"><div class="raised">$0 <span style="font-size:12px;color:#999;font-weight:500">raised</span></div><div class="goal">$15,000 goal</div></div>
+ <div class="bar"><i></i></div>
+ <div class="status">0% of the stated goal · No contributions recorded</div>
+ <a class="primary" href="#donate">Donate now <span>✦</span></a>
+</section>
+<section class="activity" id="activity">
+ <div><h2><span>◷</span> Recent donations</h2><div class="empty">No confirmed donations yet.</div></div>
+ <div><h2><span>♕</span> Top donations</h2><div class="empty">No confirmed donations yet.</div></div>
+</section>
+<p class="disclosure">The fundraising target is $15,000 USD, as set by the organizer. The progress and activity areas are placeholders and will only change when contributions are independently confirmed. Fan project · Independent of Roblox.</p>
+<section class="donate" id="donate">
+ <h2>Donate with crypto</h2>
+ <p>Select a currency and scan its QR code or copy the public receiving address. Transfers go directly from your wallet to the address shown below.</p>
+ <div class="wallet-grid">
+  <article class="wallet">
+   <div class="wallet-top"><span class="coin">₿ Bitcoin</span><span class="network">BTC network</span></div>
+   <img class="qr" alt="Bitcoin address QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=116x116&data=bc1qgp3rhpdll2f4az6d0ul7lem9qhjrgcnktu3262">
+   <div class="address">bc1qgp3rhpdll2f4az6d0ul7lem9qhjrgcnktu3262</div>
+   <div class="actions"><button class="wallet-btn" onclick="copyAddress('bc1qgp3rhpdll2f4az6d0ul7lem9qhjrgcnktu3262')">Copy address</button><a class="wallet-btn" href="bitcoin:bc1qgp3rhpdll2f4az6d0ul7lem9qhjrgcnktu3262">Open wallet</a></div>
+  </article>
+  <article class="wallet">
+   <div class="wallet-top"><span class="coin">◆ Ethereum</span><span class="network">Ethereum</span></div>
+   <img class="qr" alt="Ethereum address QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=116x116&data=ethereum%3A0x9bE5adB8eec1091d3230471ff82B838baB9B1053">
+   <div class="address">0x9bE5adB8eec1091d3230471ff82B838baB9B1053</div>
+   <div class="actions"><button class="wallet-btn" onclick="copyAddress('0x9bE5adB8eec1091d3230471ff82B838baB9B1053')">Copy address</button><a class="wallet-btn" href="ethereum:0x9bE5adB8eec1091d3230471ff82B838baB9B1053">Open wallet</a></div>
+  </article>
+  <article class="wallet">
+   <div class="wallet-top"><span class="coin">◎ Solana</span><span class="network">Solana</span></div>
+   <img class="qr" alt="Solana address QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=116x116&data=solana%3ABtxrYiutfWPqee1R6M3t7cdRGjFynFDbyDR6mxEg11LE">
+   <div class="address">BtxrYiutfWPqee1R6M3t7cdRGjFynFDbyDR6mxEg11LE</div>
+   <div class="actions"><button class="wallet-btn" onclick="copyAddress('BtxrYiutfWPqee1R6M3t7cdRGjFynFDbyDR6mxEg11LE')">Copy address</button><a class="wallet-btn" href="solana:BtxrYiutfWPqee1R6M3t7cdRGjFynFDbyDR6mxEg11LE">Open wallet</a></div>
+  </article>
+  <article class="wallet">
+   <div class="wallet-top"><span class="coin">＄ USDC</span><span class="network">Ethereum · ERC-20</span></div>
+   <img class="qr" alt="USDC Ethereum receiving address QR code" src="https://api.qrserver.com/v1/create-qr-code/?size=116x116&data=ethereum%3A0x9bE5adB8eec1091d3230471ff82B838baB9B1053">
+   <div class="address">0x9bE5adB8eec1091d3230471ff82B838baB9B1053</div>
+   <div class="actions"><button class="wallet-btn" onclick="copyAddress('0x9bE5adB8eec1091d3230471ff82B838baB9B1053')">Copy address</button><button class="wallet-btn" disabled>Send USDC manually</button></div>
+   <p style="font-size:10px;color:#999;margin:9px 0 0">Send USDC on Ethereum (ERC-20) only. Do not send USDC on another network to this address.</p>
+  </article>
+ </div>
+ <div id="copy-status" aria-live="polite"></div>
+ <div class="demo"><strong>Important payment details</strong><br>These are direct-to-wallet transfers, not an escrow or payment processor. Always verify the address and network in your wallet before confirming. Crypto transfers are generally irreversible. This page cannot independently confirm transactions, calculate USD totals, or update the progress bar; those features require a secure backend and blockchain data service.</div>
+</section>
+</main>
+<footer><span>✦ RED VOID STAR FUND</span><span>Fan project · Not affiliated with Roblox</span></footer>
+</div>
+<script>
+async function copyAddress(address){
+ const status=document.getElementById('copy-status');
+ try{
+  await navigator.clipboard.writeText(address);
+  status.textContent='Address copied. Verify the network before sending.';
+ }catch(e){
+  status.textContent='Copy unavailable in this browser. Select and copy the address above.';
+ }
+}
+</script>
+</body></html>
