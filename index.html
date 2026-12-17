@@ -31,11 +31,6 @@ h1{font-size:clamp(38px,7vw,64px);letter-spacing:-.06em;line-height:.98;margin:0
 .donate{border-top:1px solid var(--line);padding:25px 0 38px;max-width:790px;margin:auto}
 .donate p{font-size:13px;color:#b3b3bd;line-height:1.6;margin:0 0 18px}
 .demo{border:1px solid #57303a;background:#160d11;border-radius:10px;padding:15px;color:#e5b6bd;font-size:12px;line-height:1.6}
- .tracker-list{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.tracker-list li{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:12px}
-.tracker-list .donor{color:#f1f1f3;overflow-wrap:anywhere}
-.tracker-list .amount{color:#ff7a89;font-weight:800;white-space:nowrap}
-.tracker-note{font-size:10px;color:var(--muted);margin-top:9px}
 .wallet-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .wallet{background:#111115;border:1px solid var(--line);border-radius:12px;padding:15px;min-width:0}
 .wallet-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
@@ -62,22 +57,18 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:#777780;font-s
  <h1>Red Void <span>Star Fund</span></h1>
  <p class="lead">Help fund the Red Void Roblox item.</p>
  <a class="item-link" href="#item">✦ View the featured item</a>
- <div class="item-stage" id="item"><img
-  alt="Red Void Roblox item"
-  src="red-void.png.webp"
-></div>
+ <div class="item-stage" id="item"><img alt="The original Red Void item image" src="data:image/webp;base64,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"></div>
  <div class="rating">✦ ✦ ✦</div>
- <div class="progress-head"><div class="raised">$0 <span style="font-size:12px;color:#999;font-weight:500">raised</span></div><div class="goal">$15,000 goal</div></div>
- <div class="bar"><i></i></div>
- <div class="status">0% of the stated goal · No contributions recorded</div>
+ <div class="progress-head"><div class="raised" id="raised-total">$0 <span style="font-size:12px;color:#999;font-weight:500">raised</span></div><div class="goal" id="goal-total">$15,000 goal</div></div>
+ <div class="bar"><i id="progress-fill"></i></div>
+ <div class="status" id="progress-status">Automatic tracker is not connected yet.</div>
  <a class="primary" href="#donate">Donate now <span>✦</span></a>
 </section>
 <section class="activity" id="activity">
- <div><h2><span>◷</span> Recent donations</h2><div class="empty">No confirmed donations yet.</div></div>
- <div><h2><span>♕</span> Top donations</h2><div class="empty">No confirmed donations yet.</div></div>
+ <div><h2><span>◷</span> Recent donations</h2><div class="empty" id="recent-donations">Waiting for the automatic tracker to be connected.</div></div>
+ <div><h2><span>♕</span> Top donations</h2><div class="empty" id="top-donations">Waiting for the automatic tracker to be connected.</div></div>
 </section>
-<p class="tracker-note">Only contributions entered as confirmed by the organizer appear here. Pending or unverified contributions are excluded.</p>
-<p class="disclosure">The fundraising target is shown as set by the organizer. Totals and activity are calculated from the manually maintained donations.json file and include only entries marked confirmed. This page does not independently verify payments. Fan project · Independent of Roblox.</p>
+<p class="disclosure">The fundraising target is $15,000 USD, as set by the organizer. The progress and activity areas update after the backend independently confirms eligible on-chain transfers. Fan project · Independent of Roblox.</p>
 <section class="donate" id="donate">
  <h2>Donate with crypto</h2>
  <p>Select a currency and scan its QR code or copy the public receiving address. Transfers go directly from your wallet to the address shown below.</p>
@@ -115,55 +106,65 @@ footer{border-top:1px solid var(--line);padding:18px 0 28px;color:#777780;font-s
 <footer><span>✦ RED VOID STAR FUND</span><span>Fan project · Not affiliated with Roblox</span></footer>
 </div>
 <script>
-async function loadDonationData(){
- const raisedEl=document.getElementById('raised-total');
- const goalEl=document.getElementById('goal-total');
- const fill=document.getElementById('progress-fill');
- const bar=document.querySelector('.bar');
- const status=document.getElementById('progress-status');
- const recent=document.getElementById('recent-donations');
- const top=document.getElementById('top-donations');
- const money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(n);
- const safeText=s=>String(s??'Anonymous').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- try{
-  const response=await fetch('./donations.json',{cache:'no-store'});
-  if(!response.ok) throw new Error('Donation data unavailable');
-  const data=await response.json();
-  const goal=Number(data.goal);
-  const donations=Array.isArray(data.donations)?data.donations:[];
-  if(!Number.isFinite(goal)||goal<=0) throw new Error('Invalid fundraising goal');
-  const confirmed=donations.filter(d=>d.status==='confirmed'&&Number.isFinite(Number(d.amount))&&Number(d.amount)>0);
-  const total=confirmed.reduce((sum,d)=>sum+Number(d.amount),0);
-  const percent=Math.min(100,(total/goal)*100);
-  raisedEl.innerHTML=money(total)+' <span style="font-size:12px;color:#999;font-weight:500">raised</span>';
-  goalEl.textContent=money(goal);
-  fill.style.width=percent+'%';
-  bar.setAttribute('aria-valuemax',String(goal));
-  bar.setAttribute('aria-valuenow',String(total));
-  status.textContent=percent.toFixed(1)+'% of the goal · '+confirmed.length+' confirmed contribution'+(confirmed.length===1?'':'s');
-  const newest=[...confirmed].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))).slice(0,8);
-  recent.className='';
-  recent.innerHTML=newest.length?'<ul class="tracker-list">'+newest.map(d=>'<li><span class="donor">'+safeText(d.name||'Anonymous')+'</span><span class="amount">'+money(Number(d.amount))+'</span></li>').join('')+'</ul>':'<div class="empty">No confirmed donations yet.</div>';
-  const totals={};
-  confirmed.forEach(d=>{const name=String(d.name||'Anonymous');totals[name]=(totals[name]||0)+Number(d.amount)});
-  const leaders=Object.entries(totals).sort((a,b)=>b[1]-a[1]).slice(0,5);
-  top.className='';
-  top.innerHTML=leaders.length?'<ul class="tracker-list">'+leaders.map(([name,amount])=>'<li><span class="donor">'+safeText(name)+'</span><span class="amount">'+money(amount)+'</span></li>').join('')+'</ul>':'<div class="empty">No confirmed donations yet.</div>';
- }catch(error){
-  status.textContent='Donation totals are temporarily unavailable. Please check back later.';
-  recent.textContent='Donation activity is temporarily unavailable.';
-  top.textContent='Contributor totals are temporarily unavailable.';
- }
-}
-loadDonationData();
+/*
+ * Set this to the HTTPS URL of the deployed Cloudflare Worker,
+ * ending in /api/donations. Leave the placeholder until the adult
+ * account owner has deployed and tested the backend.
+ */
+const DONATIONS_API = "https://red-void-star-fund-api.arkerxs.workers.dev/";
+
 async function copyAddress(address){
  const status=document.getElementById('copy-status');
  try{
   await navigator.clipboard.writeText(address);
-  status.textContent='Address copied. Verify the network before sending.';
+  status.textContent='Address copied. Double-check the asset and network before any transfer.';
  }catch(e){
   status.textContent='Copy unavailable in this browser. Select and copy the address above.';
  }
 }
+
+function money(value){
+ return new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:2}).format(Number(value)||0);
+}
+function safeText(value){
+ return String(value ?? '').replace(/[&<>"']/g, ch => ({
+  '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+ }[ch]));
+}
+async function loadDonationStats(){
+ const status=document.getElementById('progress-status');
+ if(!DONATIONS_API.startsWith('https://') || DONATIONS_API.includes('PASTE_YOUR_WORKER_URL_HERE')){
+  status.textContent='Automatic tracker is prepared but not connected. The backend still needs to be deployed and tested.';
+  return;
+ }
+ try{
+  const response=await fetch(DONATIONS_API,{cache:'no-store'});
+  if(!response.ok) throw new Error('API request failed');
+  const data=await response.json();
+  const goal=Number(data.goal)||15000;
+  const donations=(Array.isArray(data.donations)?data.donations:[])
+    .filter(d=>d && d.status==='confirmed' && Number.isFinite(Number(d.amountUSD)) && Number(d.amountUSD)>0);
+  const raised=donations.reduce((sum,d)=>sum+Number(d.amountUSD),0);
+  const pct=Math.min(100,goal>0?(raised/goal)*100:0);
+  document.getElementById('raised-total').innerHTML=money(raised)+' <span style="font-size:12px;color:#999;font-weight:500">raised</span>';
+  document.getElementById('goal-total').textContent=money(raised)+' / '+money(goal);
+  document.getElementById('progress-fill').style.width=pct.toFixed(2)+'%';
+  status.textContent=pct.toFixed(2)+'% of the stated goal · Confirmed on-chain transfers only';
+  const newest=[...donations].sort((a,b)=>(Number(b.timestamp)||0)-(Number(a.timestamp)||0)).slice(0,5);
+  const recent=document.getElementById('recent-donations');
+  recent.innerHTML=newest.length ? newest.map(d=>(
+   '<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #28282e;font-size:12px"><span>'+safeText(d.name||'Anonymous')+' · '+safeText(d.asset||'Crypto')+'</span><strong>'+money(d.amountUSD)+'</strong></div>'
+  )).join('') : 'No confirmed donations yet.';
+  const top=[...donations].sort((a,b)=>Number(b.amountUSD)-Number(a.amountUSD)).slice(0,5);
+  const leaders=document.getElementById('top-donations');
+  leaders.innerHTML=top.length ? top.map((d,i)=>(
+   '<div style="display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #28282e;font-size:12px"><span>#'+(i+1)+' · '+safeText(d.name||'Anonymous')+'</span><strong>'+money(d.amountUSD)+'</strong></div>'
+  )).join('') : 'No confirmed donations yet.';
+ }catch(error){
+  status.textContent='Could not load the automatic tracker right now. Please try again later.';
+ }
+}
+loadDonationStats();
+setInterval(loadDonationStats,60000);
 </script>
 </body></html>
